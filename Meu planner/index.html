@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bem-vinda ao Meu Planner</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #fff7fa,
+                #fce8ef,
+                #f9d9e8
+            );
+        }
+
+        .welcome-card {
+            width: 100%;
+            max-width: 430px;
+            padding: 35px 28px;
+            text-align: center;
+            background: #ffffff;
+            border: 2px solid #f4c5d8;
+            border-radius: 28px;
+            box-shadow: 0 12px 35px rgba(224, 108, 159, 0.18);
+        }
+
+        .welcome-logo {
+            width: 115px;
+            height: 115px;
+            margin: 0 auto 22px;
+            padding: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff0f6;
+            border: 2px solid #f3a9ca;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .welcome-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            color: #d63384;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            margin: 0 0 18px;
+            color: #c44580;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .description {
+            margin: 0 0 25px;
+            color: #74616b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .btn-entrar {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            background: #ff007f;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 0, 127, 0.22);
+        }
+
+        .btn-entrar:hover {
+            background: #d9006b;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 20px;
+            color: #b57b98;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="welcome-card">
+
+        <div class="welcome-logo">
+            <img src="kitty.png" alt="Hello Kitty">
+        </div>
+
+        <h1>Meu Planner Semanal</h1>
+
+        <p class="subtitle">
+            Seu espaço de organização com carinho
+        </p>
+
+        <p class="description">
+            Organize sua rotina, faculdade, estudos e compromissos
+            em um espaço feito  com amor para você!
+        </p>
+
+        <a href="login.html" class="btn-entrar">
+    Entrar no Planner ♡
+</a>
+
+        <p class="footer">
+            Feito com carinho para deixar sua rotina mais leve.
+        </p>
+
+    </main>
+</body>
+</html>

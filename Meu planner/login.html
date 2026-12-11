@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha conta | Meu Planner</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff7fa, #fce8ef);
+        }
+
+        .card {
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            background: white;
+            border: 2px solid #f4c5d8;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px #e06c9f25;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d63384;
+            margin-top: 0;
+        }
+
+        p {
+            color: #806775;
+            font-size: 14px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            padding: 13px;
+            margin: 8px 0;
+            border: 1px solid #edc4d6;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 12px;
+            background: #ff007f;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #d9006b;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .secundario {
+            background: #fce7f3;
+            color: #a21caf;
+        }
+
+        .secundario:hover {
+            background: #fbcfe8;
+        }
+
+        #mensagem {
+            min-height: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        a {
+            color: #c02678;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <h1>Meu Planner ♡</h1>
+        <p>Entre na sua conta ou crie seu próprio espaço.</p>
+
+        <form id="formConta">
+            <input
+                id="email"
+                type="email"
+                placeholder="Seu e-mail"
+                autocomplete="email"
+                required
+            >
+
+            <input
+                id="senha"
+                type="password"
+                placeholder="Sua senha (mínimo 10 caracteres)"
+                autocomplete="current-password"
+                minlength="10"
+                required
+            >
+
+            <button type="submit" id="btnEntrar">
+                Entrar na minha conta
+            </button>
+
+            <button
+                type="button"
+                id="btnCadastro"
+                class="secundario"
+            >
+                Criar minha conta
+            </button>
+        </form>
+
+        <p id="mensagem" role="status" aria-live="polite"></p>
+
+        <p>
+            <a href="index.html">Voltar para a capa</a>
+        </p>
+    </main>
+
+    <script type="module">
+        import { supabase } from "./supabase.js";
+
+        const form = document.getElementById("formConta");
+        const btnEntrar = document.getElementById("btnEntrar");
+        const btnCadastro = document.getElementById("btnCadastro");
+        const campoEmail = document.getElementById("email");
+        const campoSenha = document.getElementById("senha");
+        const mensagem = document.getElementById("mensagem");
+
+        function mostrarMensagem(texto) {
+            mensagem.textContent = texto;
+        }
+
+        // ENTRAR NA CONTA
+        form.addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+
+            const email = campoEmail.value.trim();
+            const senha = campoSenha.value;
+
+            if (!campoEmail.checkValidity()) {
+                mostrarMensagem("Digite um e-mail válido.");
+                return;
+            }
+
+            if (senha.length < 10) {
+                mostrarMensagem(
+                    "Digite sua senha com pelo menos 10 caracteres."
+                );
+                return;
+            }
+
+            mostrarMensagem("Verificando seus dados...");
+            btnEntrar.disabled = true;
+
+            try {
+                const { error } =
+                    await supabase.auth.signInWithPassword({
+                        email: email,
+                        password: senha
+                    });
+
+                if (error) {
+                    mostrarMensagem(
+                        "Não foi possível entrar. Confira o e-mail, a senha e se você confirmou seu cadastro."
+                    );
+                    console.error(error);
+                    return;
+                }
+
+                mostrarMensagem("Login realizado! Abrindo seu planner...");
+
+                window.location.href = "planner.html";
+
+            } catch (erro) {
+                mostrarMensagem(
+                    "Erro de conexão. Verifique sua internet e tente novamente."
+                );
+                console.error(erro);
+
+            } finally {
+                btnEntrar.disabled = false;
+            }
+        });
+
+        // CRIAR CONTA
+        btnCadastro.addEventListener("click", async () => {
+            const email = campoEmail.value.trim();
+            const senha = campoSenha.value;
+
+            if (!campoEmail.checkValidity()) {
+                mostrarMensagem("Digite um e-mail válido.");
+                campoEmail.focus();
+                return;
+            }
+
+            if (senha.length < 10) {
+                mostrarMensagem(
+                    "Sua senha precisa ter pelo menos 10 caracteres."
+                );
+                campoSenha.focus();
+                return;
+            }
+
+            mostrarMensagem("Criando sua conta...");
+            btnCadastro.disabled = true;
+
+            try {
+                const { data, error } = await supabase.auth.signUp({
+                    email: email,
+                    password: senha,
+                    options: {
+                        emailRedirectTo:
+                            "http://127.0.0.1:5500/login.html"
+                    }
+                });
+
+                if (error) {
+                    mostrarMensagem(
+                        "Erro ao cadastrar: " + error.message
+                    );
+                    console.error(error);
+                    return;
+                }
+
+                if (data.session) {
+                    mostrarMensagem(
+                        "Conta criada! Abrindo seu planner..."
+                    );
+
+                    window.location.href = "planner.html";
+
+                } else {
+                    mostrarMensagem(
+                        "Cadastro iniciado! Confira seu e-mail e clique no link de confirmação. Depois, volte aqui para entrar."
+                    );
+                }
+
+            } catch (erro) {
+                mostrarMensagem(
+                    "Não foi possível conectar ao Supabase. Tente novamente."
+                );
+                console.error(erro);
+
+            } finally {
+                btnCadastro.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

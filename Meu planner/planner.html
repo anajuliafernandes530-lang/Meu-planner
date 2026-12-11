@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Planner Semanal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icone">
+                    <img src="kitty.png" alt="Ícone da Kitty" class="kitty-img">
+                </div>
+                <h2 class="logo">Meu Planner</h2>
+            </div>
+
+            <button class="nav-btn ativo" data-dia="inicio">
+                <span><img src="laco.png" alt="Laço" class="laco-img"></span> Visão geral
+            </button>
+
+            <p class="menu-titulo">MINHA SEMANA</p>
+
+            <button class="nav-btn" data-dia="segunda">
+                <span><img src="dog-segunda.png" alt="Segunda" class="sidebar-dog"></span> Segunda-feira
+            </button>
+            <button class="nav-btn" data-dia="terca">
+                <span><img src="dog-terca.png" alt="Terça" class="sidebar-dog"></span> Terça-feira
+            </button>
+            <button class="nav-btn" data-dia="quarta">
+                <span><img src="dog-quarta.png" alt="Quarta" class="sidebar-dog"></span> Quarta-feira
+            </button>
+            <button class="nav-btn" data-dia="quinta">
+                <span><img src="dog-quinta.png" alt="Quinta" class="sidebar-dog"></span> Quinta-feira
+            </button>
+            <button class="nav-btn" data-dia="sexta">
+                <span><img src="dog-sexta.png" alt="Sexta" class="sidebar-dog"></span> Sexta-feira
+            </button>
+            <button class="nav-btn" data-dia="sabado">
+                <span><img src="dog-sabado.png" alt="Sábado" class="sidebar-dog"></span> Sábado
+            </button>
+            <button class="nav-btn" data-dia="domingo">
+                <span><img src="dog-domingo.png" alt="Domingo" class="sidebar-dog"></span> Domingo
+            </button>
+            <div class="sidebar-acoes" style="padding: 10px;">
+    <button id="btnModoEscuro" class="nav-btn" style="justify-content: center; background: var(--rosa-claro); color: var(--rosa-escuro); font-weight: 600;">
+        <span>🌙</span> Modo Escuro Fofo
+    </button>
+</div>
+
+            <div class="sidebar-rodape">
+                <p>Organize sua semana com calma.</p>
+            </div>
+        </aside>
+
+        
+        <main class="conteudo-principal">
+            <header class="topo">
+                <div class="topo-conteudo">
+                    <div class="topo-texto">
+                        <span class="subtitulo">SEU ESPAÇO DE ORGANIZAÇÃO</span>
+                        <h1 id="tituloPagina">Minha semana</h1>
+                        <p id="descricaoPagina">Veja todos os seus compromissos em um só lugar.</p>
+                    </div>
+                    <div class="topo-imagem">
+                        <img src="cachorrinho.png" alt="Cachorrinho fofinho" class="dog-img" id="imagemTopo">
+                    </div>
+                </div>
+            </header>
+
+            <section class="resumo">
+                <div class="resumo-card">
+                    <span class="subtitulo">MINHA ROTINA</span>
+                    <h2>Uma semana mais organizada</h2>
+                    <p id="totalAtividades">Carregando atividades...</p>
+                </div>
+            </section>
+
+            
+            <section id="paginaInicio" class="pagina">
+                <div class="titulo-secao">
+                    <h2>Agenda da semana</h2>
+                    <p>Seus horários organizados por dia.</p>
+                </div>
+                <div id="agendaSemana" class="agenda-semana"></div>
+            </section>
+
+            
+            <section id="paginaDia" class="pagina" hidden>
+                <div class="titulo-secao">
+                    <h2>Editar minha rotina</h2>
+                    <p>Altere os horários ou as atividades abaixo.</p>
+                </div>
+
+                <div class="editor">
+                    <div id="listaAtividades"></div>
+                    <button id="adicionarAtividade" class="botao-principal">
+                        + Adicionar atividade
+                    </button>
+                </div>
+
+                <p class="aviso">Suas alterações são salvas automaticamente neste navegador.</p>
+            </section>
+
+            <footer>
+                
+            </footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>   

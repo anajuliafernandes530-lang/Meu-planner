@@ -1,0 +1,594 @@
+:root {
+    --rosa-principal: #e06c9f;
+    --rosa-claro: #fce8ef;
+    --rosa-fundo: #fff7fa;
+    --rosa-escuro: #8a2b53;
+    --branco: #ffffff;
+    --texto: #2d3748;
+    --cinza: #718096;
+    --borda: #f1d3e2;
+    --sombra: 0 4px 20px rgba(224, 108, 159, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--rosa-fundo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Estilo Amie */
+.sidebar {
+    width: 260px;
+    background: var(--branco);
+    border-right: 1px solid var(--borda);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    margin-bottom: 14px;
+}
+
+.logo-icone {
+    background: var(--rosa-claro);
+    color: var(--rosa-principal);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.logo {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--rosa-escuro);
+}
+
+.menu-titulo {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cinza);
+    letter-spacing: 0.8px;
+    margin: 18px 10px 6px;
+}
+
+.nav-btn {
+    background: transparent;
+    color: var(--texto);
+    border: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s, color 0.2s;
+    width: 100%;
+}
+
+.nav-btn:hover {
+    background: var(--rosa-claro);
+    color: var(--rosa-escuro);
+}
+
+.nav-btn.ativo {
+    background: var(--rosa-claro);
+    color: var(--rosa-escuro);
+    font-weight: 600;
+}
+
+.sidebar-rodape {
+    margin-top: auto;
+    font-size: 12px;
+    color: var(--cinza);
+    padding: 10px;
+    border-top: 1px solid var(--borda);
+}
+
+/* Main Content */
+.conteudo-principal {
+    margin-left: 260px;
+    flex: 1;
+    padding: 30px 40px;
+    max-width: calc(100% - 260px);
+}
+
+.subtitulo {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--rosa-principal);
+    letter-spacing: 0.8px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.topo h1 {
+    margin: 0;
+    font-size: 26px;
+    color: var(--texto);
+}
+
+.topo p {
+    margin: 4px 0 0;
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+.resumo-card {
+    background: var(--branco);
+    padding: 20px 24px;
+    border-radius: 12px;
+    margin: 24px 0;
+    border: 1px solid var(--borda);
+    box-shadow: var(--sombra);
+}
+
+.resumo-card h2 {
+    margin: 4px 0;
+    font-size: 18px;
+    color: var(--rosa-escuro);
+}
+
+.resumo-card p {
+    margin: 0;
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+.titulo-secao {
+    margin-bottom: 16px;
+}
+
+.titulo-secao h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--texto);
+}
+
+.titulo-secao p {
+    margin: 2px 0 0;
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+/* Agenda Grid estilo Calendário */
+.agenda-semana {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.cartao-dia {
+    background: var(--branco);
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid var(--borda);
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cartao-dia h3 {
+    margin: 0;
+    font-size: 15px;
+    color: var(--rosa-escuro);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--rosa-claro);
+    padding-bottom: 8px;
+}
+
+.cartao-dia h3 button {
+    background: transparent;
+    color: var(--rosa-principal);
+    border: none;
+    font-size: 12px;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.cartao-dia h3 button:hover {
+    background: var(--rosa-claro);
+}
+
+.vazio {
+    font-size: 13px;
+    color: var(--cinza);
+    font-style: italic;
+    margin: 4px 0;
+}
+
+.evento {
+    display: flex;
+    gap: 10px;
+    background: var(--rosa-fundo);
+    padding: 8px 10px;
+    border-radius: 8px;
+    border-left: 3px solid var(--rosa-principal);
+    font-size: 13px;
+    align-items: center;
+}
+
+.horario {
+    font-weight: 600;
+    color: var(--rosa-escuro);
+    font-size: 12px;
+    min-width: 45px;
+}
+
+.nome-evento {
+    color: var(--texto);
+    word-break: break-word;
+}
+
+/* Editor de Dias */
+.editor {
+    background: var(--branco);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--borda);
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.linha-atividade {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.linha-atividade input[type="time"] {
+    padding: 8px 10px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--texto);
+    background: var(--rosa-fundo);
+}
+
+.linha-atividade input[type="text"] {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--texto);
+}
+
+.botao-excluir {
+    background: #fff0f3;
+    color: #6b2222;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.botao-excluir:hover {
+    background: #ffe3e6;
+}
+
+.botao-principal {
+    background: var(--rosa-principal);
+    color: var(--branco);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    align-self: flex-start;
+    transition: background 0.2s;
+}
+
+.botao-principal:hover {
+    background: var(--rosa-escuro);
+}
+
+.aviso {
+    font-size: 12px;
+    color: var(--cinza);
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 0 10px;
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 850px) {
+    .app-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--borda);
+    }
+    .conteudo-principal {
+        margin-left: 0;
+        max-width: 100%;
+        padding: 20px 16px;
+    }
+}
+
+.logo-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px; /* Ajusta o espaçamento interno do ícone */
+}
+
+.logo-icone img.kitty-img {
+    width: 32px; /* Tamanho perfeito para caber na barra lateral */
+    height: auto;
+    display: block;
+}
+.nav-btn span img.laco-img {
+    width: 18px; /* Ajuste o tamanho se quiser maior ou menor */
+    height: auto;
+    display: block;
+}
+.topo-conteudo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.topo-imagem img.dog-img {
+    width: 90px; /* Ajuste o tamanho se quiser maior ou menor */
+    height: auto;
+    border-radius: 12px; /* Deixa as bordinhas levemente arredondadas, opcional */
+    display: block;
+}
+.nav-btn span img.sidebar-dog {
+    width: 22px;
+    height: 22px;
+    object-fit: cover;
+    border-radius: 50%; /* Deixa a foto redondinha */
+    display: block;
+}
+/* Linha separadora clarinha em rosa entre os botões da barra lateral */
+.nav-btn {
+    border-bottom: 1px solid var(--borda);
+    margin-bottom: 3px;
+}
+
+/* Espaço extra logo após a Visão Geral para a linha não colar no texto */
+.nav-btn[data-dia="inicio"] {
+    padding-bottom: 14px;
+}
+
+/* Título "Meu Planner" em um rosa mais escuro e elegante */
+.logo {
+    color: var(--rosa-escuro);
+    font-weight: 800;
+}
+/* Linha separadora logo abaixo da área "Meu Planner" */
+.logo-area {
+    border-bottom: 2px solid #e8a2be; /* Um rosa intermediário bem delicado */
+    padding-bottom: 16px;            /* Espaço aconchegante para a linha */
+    margin-bottom: 12px;
+}
+/* Transforma o título "MINHA SEMANA" em um retângulo rosa delicado */
+.menu-titulo {
+    background-color: var(--rosa-claro); /* Fundo rosa clarinho */
+    color: var(--rosa-escuro);         /* Texto em rosa escuro para destacar */
+    padding: 8px 12px;                 /* Espaçamento interno para formar o retângulo */
+    border-radius: 8px;                /* Cantinhos arredondados */
+    margin: 20px 4px 10px 4px;         /* Espaçamento ao redor */
+    text-align: center;                /* Centraliza o texto (opcional, remova se preferir alinhado à esquerda) */
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+/* Transforma a área do topo em um bloco rosa destacado */
+.topo {
+    background-color: #FF007F; /* Cor rosa solicitada */
+    padding: 24px 30px;        /* Espaçamento interno aconchegante */
+    border-radius: 16px;       /* Cantinhos arredondados */
+    box-shadow: 0 4px 15px rgba(184, 28, 106, 0.281); /* Sombreado suave combinando */
+    margin-bottom: 20px;       /* Distância para o resto do conteúdo */
+}
+
+/* Deixa os textos e subtítulos do topo bem legíveis sobre o fundo rosa */
+.topo .subtitulo {
+    color: #ffe6f2 !important; /* Rosa bem clarinho para o subtítulo */
+}
+
+.topo h1#tituloPagina {
+    color: #ffffff !important; /* Título principal em branco para destacar */
+}
+
+.topo p#descricaoPagina {
+    color: #fff0f5 !important; /* Descrição em um tom claro e suave */
+}
+/* Estilização charmosa para a seção de títulos (Agenda da semana) */
+.titulo-secao {
+    background: var(--branco);
+    padding: 18px 24px;
+    border-radius: 12px;
+    border: 1px solid var(--borda);
+    box-shadow: var(--sombra);
+    margin-bottom: 20px;
+    border-left: 5px solid var(--rosa-principal); /* Detalhe lateral em rosa para destacar */
+}
+
+.titulo-secao h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--rosa-escuro); /* Usa o rosa escuro do seu tema */
+    font-weight: 700;
+}
+
+.titulo-secao p {
+    margin: 4px 0 0;
+    color: var(--cinza);
+    font-size: 13px;
+}
+/* Definição das cores para o Modo Escuro  */
+body.dark-mode {
+    --rosa-fundo: #1a1117;     /* Fundo geral bem escuro e aconchegante */
+    --branco: #291b24;         /* Fundo dos cartões e da barra lateral */
+    --texto: #fce8ef;          /* Texto claro para fácil leitura */
+    --cinza: #d1a3b8;          /* Cinza rosado suave para subtítulos */
+    --borda: #4a2d3c;          /* Bordas em tom escuro rosado */
+    --rosa-claro: #3d2331;     /* Fundo de itens ativos/hover */
+    --rosa-principal: #ff4da6; /* Rosa vibrante de destaque */
+    --rosa-escuro: #ff99cc;    /* Títulos em rosa claro brilhante */
+    --sombra: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Ajuste para o cabeçalho no modo escuro */
+body.dark-mode .topo {
+    background-color: #b30059; /* Um rosa bem fechado e elegante */
+    box-shadow: 0 4px 15px rgba(179, 0, 89, 0.3);
+}
+/* --- CORREÇÃO DE TEXTOS E INPUTS NO MODO ESCURO --- */
+
+/* Garante que os nomes dos dias da semana apareçam no modo escuro */
+body.dark-mode .nav-btn {
+    color: var(--texto) !important;
+}
+
+/* Garante que o texto digitado nos inputs de horários e atividades fique visível */
+body.dark-mode input[type="text"],
+body.dark-mode input[type="time"] {
+    background-color: #3d2331 !important; /* Fundo escuro rosado para o campo */
+    color: #fce8ef !important;              /* Texto clarinho para poder ler e digitar */
+    border-color: var(--borda) !important;
+}
+
+/* Garante que os placeholders (textos de exemplo) também fiquem visíveis */
+body.dark-mode input::placeholder {
+    color: #d1a3b8 !important;
+}
+/* --- CORREÇÃO DEFINITIVA DOS NOMES DOS DIAS NO MENU LATERAL --- */
+
+/* No modo claro: força os textos dos botões a ficarem com a cor escura normal */
+.nav-btn {
+    color: var(--texto) !important;
+}
+
+/* No modo escuro: força os textos dos botões a ficarem com a cor clara do tema escuro */
+body.dark-mode .nav-btn {
+    color: var(--texto) !important;
+}
+/* --- CORREÇÃO DEFINITIVA E UNIFICADA DOS BOTÕES DO MENU LATERAL --- */
+
+/* Estilo padrão e cor do texto dos botões no modo claro */
+.nav-btn {
+    background: transparent;
+    color: var(--texto) !important;
+    border: none;
+    border-bottom: 1px solid var(--borda);
+    padding: 10px 12px;
+    margin-bottom: 3px;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s, color 0.2s;
+    width: 100%;
+}
+
+/* --- ESTILOS DOS BOTÕES E MODO ESCURO --- */
+.nav-btn {
+    background: transparent;
+    color: var(--texto) !important;
+    border: none;
+    border-bottom: 1px solid var(--borda);
+    padding: 10px 12px;
+    margin-bottom: 3px;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.nav-btn:hover, .nav-btn.ativo {
+    background: var(--rosa-claro) !important;
+    color: var(--rosa-escuro) !important;
+    font-weight: 600;
+}
+
+body.dark-mode .nav-btn {
+    color: var(--texto) !important;
+}
+
+body.dark-mode .nav-btn:hover, 
+body.dark-mode .nav-btn.ativo {
+    background: var(--rosa-claro) !important;
+    color: var(--rosa-escuro) !important;
+} 
+
+/* Ajustes complementares para o modo escuro */
+
+body.dark-mode .linha-atividade input {
+    background-color: var(--rosa-claro);
+    color: var(--texto);
+    border-color: var(--borda);
+}
+
+body.dark-mode .linha-atividade input::placeholder {
+    color: var(--cinza);
+}
+
+body.dark-mode .botao-excluir {
+    background-color: var(--rosa-claro);
+    color: var(--texto);
+}
+
+body.dark-mode .botao-excluir:hover {
+    background-color: var(--borda);
+}
+
+body.dark-mode .cartao-dia h3 button {
+    color: var(--rosa-principal);
+}
